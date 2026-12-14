@@ -217,7 +217,7 @@ function list(){
     const cN=here&&(st==="ck"||st==="bp");
     h+=`<li class="unit-h" style="border-top:0">Unit ${u.n} · ${u.name}</li>`;
     h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`,here&&st==="retake"?`Retake needed: review Lesson ${u.review}, retake in Canvas ${u.test}`:"");
-    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:`If needed: <a href="${u.bp}" target="_blank" rel="noopener">BrainPOP ${u.inv}</a>`);
+    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:"");
   });
   document.getElementById("lu").innerHTML=h+"</ul>";
   const x=document.getElementById("lx");
