@@ -213,10 +213,13 @@ function list(){
     const fin=S.done.includes(i)||i<cur;
     const here=i===cur&&st!=="pick";
     const tY=fin||(here&&(st==="ck"||st==="bp"));
-    const tN=here&&(st==="test"||st==="retake");
+    const tN=here&&st==="test";
+    const rtNow=here&&st==="retake";
+    const rtDone=S.hist.some(h=>h.unit===i&&h.step==="retake");
     const cN=here&&(st==="ck"||st==="bp");
     h+=`<li class="unit-h" style="border-top:0">Unit ${u.n} · ${u.name}</li>`;
-    h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`,here&&st==="retake"?`Retake needed: review Lesson ${u.review}, retake in Canvas ${u.test}`:"");
+    h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`);
+    if(rtNow||rtDone)h+=item(rtDone?"y":"n",`Retake the Unit ${u.n} test`,`Review Lesson ${u.review}, then retake in Canvas section ${u.test}`);
     h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:"");
   });
   document.getElementById("lu").innerHTML=h+"</ul>";
