@@ -110,7 +110,7 @@ html.hc .todo{background:#fff6c2!important;color:#000}
     <h1>My science snowman</h1>
     <label class="name" for="nm">My name <input id="nm" autocomplete="off"></label>
   </header>
-  <p class="todo" style="margin:0 0 18px">All unit tests are now open and have an extra attempt.<br>Every unit has to be done with a D or higher before extra credit counts.</p>
+  <p class="todo" style="margin:0 0 18px">All unit tests are now open and have an extra attempt.<br>New students: check your gradebook. Anything that says <b>Excused</b> counts as done.<br>Every unit has to be done with a D or higher before extra credit counts.</p>
   <div class="main">
     <div>
       <div class="scene"><svg id="sv" viewBox="0 0 200 250" role="img" aria-label="Your knitted snowman"><defs><pattern id="knit" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbfbf7"/></pattern><pattern id="hstripe" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="12" fill="#fbfbf7"/><rect width="10" height="6" fill="#e2303d"/><path d="M0 2 L5 5 L10 2 M0 8 L5 11 L10 8" stroke="rgba(0,0,0,.08)" stroke-width="1" fill="none"/></pattern><pattern id="vstripe" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#fbfbf7"/><rect width="6" height="10" fill="#e2303d"/></pattern><pattern id="rib" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#fbfbf7"/><rect x="3.5" width="1.5" height="10" fill="#dfe3ea"/></pattern></defs>
@@ -182,13 +182,13 @@ function view(){
   if(S.step==="extra") return {where:"All done",title:"Everything is finished!",
     text:"All four units and all four extra credit review slides are done. Great work!",btns:[]};
   const where=`Unit ${u.n} · ${u.name}`;
-  if(S.step==="test") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} test?`,
+  if(S.step==="test") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} test, or does it say Excused in your gradebook?`,
     btns:[["Yes","yes",()=>go("ck",false,true)],["No","no",()=>go("retake")]]};
   if(S.step==="retake") return {where,title:"Redo the unit test / mission",
     todo:`Review with Lesson ${u.review}, then retake the Unit ${u.n} Test (Canvas section ${u.test}).`,
     text:"When your retake is graded, tap the button and answer the test question again.",
     btns:[["I redid my test","go",()=>go("test")]]};
-  if(S.step==="ck") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} Classkick?`,
+  if(S.step==="ck") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} Classkick, or does it say Excused in your gradebook?`,
     btns:[["Yes","yes",()=>go(null,true,2)],["No","no",()=>go("bp")]]};
   if(S.step==="bp") return {where,title:"Do the BrainPOP investigation",
     todo:`Complete the BrainPOP ${u.inv}.`,
@@ -223,9 +223,9 @@ function list(){
     const rtDone=S.hist.some(h=>h.unit===i&&h.step==="retake");
     const cN=here&&(st==="ck"||st==="bp");
     h+=`<li class="unit-h" style="border-top:0">Unit ${u.n} · ${u.name}</li>`;
-    h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`);
+    h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher (or Excused)`);
     if(rtNow||rtDone)h+=item(rtDone?"y":"n",`Retake the Unit ${u.n} test`,`Review Lesson ${u.review}, then retake in Canvas section ${u.test}`);
-    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:"");
+    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher (or Excused)`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:"");
   });
   document.getElementById("lu").innerHTML=h+"</ul>";
   const x=document.getElementById("lx");
