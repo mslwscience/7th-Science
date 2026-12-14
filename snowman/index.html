@@ -170,9 +170,8 @@ function reset(){S.unit=0;S.step="pick";S.done=[];S.hist=[];S.parts=0;S.msg="";s
 function view(){
   const u=UNITS[S.unit];
   if(S.step==="pick"||(S.step==="test"&&S.unit===0&&!S.hist.length&&!S.started)) return {
-    where:"Getting started",title:"Which unit should you start on?",
-    text:"Pick the first unit you have NOT finished yet. Finished means your test and Classkick are 13/20 or higher.",
-    btns:UNITS.map((x,i)=>[`Unit ${x.n}`,"go",()=>{S.started=true;S.hist.push({unit:S.unit,step:"pick",done:S.done.slice()});S.unit=i;S.done=UNITS.slice(0,i).map((_,j)=>j);S.parts=i*3;S.step="test";save();render()}])
+    where:"Getting started",title:"Start with Unit 1",
+    btns:UNITS.slice(0,1).map((x,i)=>[`Start Unit 1`,"go",()=>{S.started=true;S.hist.push({unit:S.unit,step:"pick",done:S.done.slice()});S.unit=i;S.done=UNITS.slice(0,i).map((_,j)=>j);S.parts=i*3;S.step="test";save();render()}])
   };
   if(/^ex\d$/.test(S.step)){const k=+S.step[2];return {where:`Extra credit · ${k+1} of 4`,
     title:k===0?"Your snowman is built! Each extra credit slide unlocks a surprise.":`Next: Unit ${k+1} review`,
