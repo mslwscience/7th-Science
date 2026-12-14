@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Snowman science checklist</title>
+<meta name="claude:search" content="A step-by-step science unit checklist for students that asks one question at a time and shows only the next thing to do. Each finished unit adds a piece to a snowman. Like a choose-your-path flowchart or guided to-do list for unit tests, retakes, Classkick and BrainPOP.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for 7th graders
+   IDEA a winter path: one sign at a time, a snowman built as units finish
+   PICTURE the snowman scene, gaining a piece per unit
+   COLOUR night-blue sky, snow white, red scarf accent, green for done
+   TYPE Atkinson Hyperlegible Next throughout
+   LAYOUT laptop: snowman left, the one step card right; phone: slim snowman band, then card */
+:root{color-scheme:light dark;--bg:light-dark(#cfe8fc,#0d1b2e);--sky:light-dark(#f4f9ff,#16263d);--card:light-dark(#ffffff,#16263d);--ink:light-dark(#0f1e33,#eef4fb);--soft:light-dark(#4a5d78,#a9bbd3);--line:light-dark(#c9d7e8,#2a3f5c);--red:#d6333f;--green:#1f8a4c;--frost:light-dark(#a9d3f5,#2f5b8a);--frost2:light-dark(#8cc0ea,#1d3a5c);--blue:light-dark(#1d5fb8,#7fb3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22260%22%3E%3Cg%20transform%3D%22translate%2840%2050%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.9%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-14M0%20-7.700000000000001l-3.5%20-3.5M0%20-7.700000000000001l3.5%20-3.5%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28190%2030%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-8M0%20-4.4l-2.0%20-2.0M0%20-4.4l2.0%20-2.0%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28130%20140%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.7%22%20stroke-width%3D%223.0%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-18M0%20-9.9l-4.5%20-4.5M0%20-9.9l4.5%20-4.5%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%2830%20200%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.85%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-9M0%20-4.95l-2.25%20-2.25M0%20-4.95l2.25%20-2.25%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28220%20190%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.9%22%20stroke-width%3D%222.0%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-12M0%20-6.6000000000000005l-3.0%20-3.0M0%20-6.6000000000000005l3.0%20-3.0%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%2890%20250%29%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.7%22%20stroke-width%3D%221.0%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%29%22%3E%3Cpath%20d%3D%22M0%200V-6M0%20-3.3000000000000003l-1.5%20-1.5M0%20-3.3000000000000003l1.5%20-1.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed;color:var(--ink);font:17px/1.5 Nunito,"Segoe UI",Verdana,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-block:24px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{color:#d6333f;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.name{display:flex;gap:8px;align-items:center;font-weight:700}
+.name input{font:inherit;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:200px}
+.main{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.main{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.scene{background:var(--sky);border:3px solid var(--frost);box-shadow:0 6px 0 var(--frost2);border-radius:20px;position:relative;min-height:220px;overflow:hidden}
+@media(min-width:760px){.scene{min-height:440px}}
+.scene svg{position:absolute;inset:8% 0 4%;width:100%;height:88%}
+.part{transition:opacity .6s,transform .6s;transform-box:fill-box;transform-origin:center bottom}
+.part.off{opacity:.14;transform:scale(.88)}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.u{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:14px;background:var(--card)}
+.u b{display:block;font-size:15px}
+.u.done{border-color:var(--green);color:var(--green)}
+.u.now{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.card{background:var(--card);border:3px solid var(--frost);box-shadow:0 6px 0 var(--frost2);border-radius:20px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.where{font-weight:800;color:var(--blue);font-size:15px}
+.card h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.card p{margin:0;color:var(--soft)}
+.todo{background:light-dark(#fff4d6,#3a2f12);border-left:6px solid #e0a800;border-radius:10px;padding:14px 16px;color:var(--ink);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button{font:inherit;font-weight:900;font-size:18px;min-height:52px;padding:10px 22px;border-radius:999px;border:3px solid rgba(0,0,0,.12);box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.yes{background:var(--green);color:#fff}
+.no{background:var(--red);color:#fff}
+.go{background:var(--blue);color:light-dark(#fff,#0d1b2e)}
+button:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ghost{box-shadow:none;background:none;border-color:var(--line);color:var(--ink);font-size:15px;min-height:44px;font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft)}
+.list{margin-top:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.list{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.box{background:var(--card);border:3px solid var(--frost);box-shadow:0 6px 0 var(--frost2);border-radius:20px;padding:18px 20px}
+.box h3{margin:0 0 10px;font-size:22px;font-weight:900;color:#d6333f}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--line)}
+.ck.y{background:var(--green)}.ck.n{background:var(--blue)}
+.box small{display:block;color:var(--soft);font-size:14px}
+.box li.now{font-weight:800}
+.lock{color:var(--soft);display:flex;gap:10px;align-items:center}
+.unit-h{font-weight:900;color:var(--blue);font-size:15px;padding-top:10px}
+.banner{border:3px solid var(--frost);box-shadow:0 6px 0 var(--frost2)}
+.todo{border-radius:14px!important}
+.a11y{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.a11y button{font-size:15px;min-height:44px;padding:6px 16px;background:var(--card);color:var(--ink);border:3px solid var(--frost);box-shadow:0 3px 0 var(--frost2)}
+.plink{display:inline-flex;align-items:center;font-weight:900;font-size:15px;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--card);color:var(--ink);border:3px solid var(--frost);box-shadow:0 3px 0 var(--frost2);text-decoration:none}
+html.big .plink{font-size:21px}
+.a11y button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0d1b2e)}
+html.big{font-size:125%}html.big body{font-size:21px}html.big .card h2{font-size:clamp(28px,4vw,38px)}html.big button{font-size:21px}
+html.easy body{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;letter-spacing:.02em;word-spacing:.08em}
+html.hc{--bg:#fff;--card:#fff;--ink:#000;--soft:#000;--line:#000;--frost:#000;--frost2:#000;--blue:#0033aa;--sky:#fff}
+html.hc body{background-image:none}
+html.hc .todo{background:#fff6c2!important;color:#000}
+@media(prefers-reduced-motion:reduce){.part,.card{transition:none!important;animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.warn{margin-top:18px;font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.card{animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+</style>
+
+<div class="wrap">
+  <img src="banner.jpg" class="banner" alt="Wanna build a snowman? Each unit you finish adds a piece to your snowman. For every unit, review and retake your unit test, then make sure your Classkick is complete. When you have finished all of the units, go to Classkick to complete the 2026 December Extended Time Extra Credit." style="display:block;width:100%;border-radius:20px;margin-bottom:20px">
+  <div class="a11y" role="toolbar" aria-label="Accessibility options">
+    <button id="say" aria-pressed="false">🔊 Read aloud</button>
+    <button data-c="big" aria-pressed="false">A+ Bigger text</button>
+    <button data-c="easy" aria-pressed="false">Easy-read font</button>
+    <button data-c="hc" aria-pressed="false">High contrast</button>
+    <a class="plink" href="checklist.pdf" target="_blank" rel="noopener">🖨️ Printable checklist</a>
+  </div>
+  <header>
+    <h1>My science snowman</h1>
+    <label class="name" for="nm">My name <input id="nm" autocomplete="off"></label>
+  </header>
+  <p class="todo" style="margin:0 0 18px">All unit tests are now open and have an extra attempt.<br>Every unit has to be done with a D or higher before extra credit counts.</p>
+  <div class="main">
+    <div>
+      <div class="scene"><svg id="sv" viewBox="0 0 200 250" role="img" aria-label="Your knitted snowman"><defs><pattern id="knit" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbfbf7"/><path d="M0 1.5 L4 6.5 L8 1.5" stroke="#e1e4ea" stroke-width="1.5" fill="none"/></pattern><pattern id="hstripe" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="12" fill="#fbfbf7"/><rect width="10" height="6" fill="#e2303d"/><path d="M0 2 L5 5 L10 2 M0 8 L5 11 L10 8" stroke="rgba(0,0,0,.08)" stroke-width="1" fill="none"/></pattern><pattern id="vstripe" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#fbfbf7"/><rect width="6" height="10" fill="#e2303d"/></pattern><pattern id="rib" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#fbfbf7"/><rect x="3.5" width="1.5" height="10" fill="#dfe3ea"/></pattern></defs>
+<ellipse cx="100" cy="242" rx="66" ry="7" fill="#1f7fd6" opacity=".15"/>
+<g class="part" data-p="13"><g transform="rotate(60 66 132)"><rect x="56" y="120" width="20" height="44" rx="10" fill="url(#knit)" stroke="#d6dbe3"/><rect x="56" y="150" width="20" height="14" rx="7" fill="url(#hstripe)" stroke="#d6dbe3"/></g></g>
+<g class="part" data-p="14"><g transform="rotate(-60 134 132)"><rect x="124" y="120" width="20" height="44" rx="10" fill="url(#knit)" stroke="#d6dbe3"/><rect x="124" y="150" width="20" height="14" rx="7" fill="url(#hstripe)" stroke="#d6dbe3"/></g></g>
+<g class="part" data-p="3"><ellipse cx="100" cy="200" rx="52" ry="44" fill="url(#knit)" stroke="#d6dbe3" stroke-width="1.5"/></g>
+<g class="part" data-p="6"><circle cx="100" cy="140" r="36" fill="url(#knit)" stroke="#d6dbe3" stroke-width="1.5"/></g>
+<g class="part" data-p="9"><circle cx="100" cy="82" r="28" fill="url(#knit)" stroke="#d6dbe3" stroke-width="1.5"/></g>
+<g class="part" data-p="1"><circle cx="100" cy="126" r="5.5" fill="#d9a441" stroke="#a97a22" stroke-width="1.5"/><g fill="#7a5512"><circle cx="98" cy="124" r="1"/><circle cx="102" cy="124" r="1"/><circle cx="98" cy="128" r="1"/><circle cx="102" cy="128" r="1"/></g></g><g class="part" data-p="2"><circle cx="100" cy="144" r="5.5" fill="#d9a441" stroke="#a97a22" stroke-width="1.5"/><g fill="#7a5512"><circle cx="98" cy="142" r="1"/><circle cx="102" cy="142" r="1"/><circle cx="98" cy="146" r="1"/><circle cx="102" cy="146" r="1"/></g></g><g class="part" data-p="11"><circle cx="100" cy="162" r="5.5" fill="#d9a441" stroke="#a97a22" stroke-width="1.5"/><g fill="#7a5512"><circle cx="98" cy="160" r="1"/><circle cx="102" cy="160" r="1"/><circle cx="98" cy="164" r="1"/><circle cx="102" cy="164" r="1"/></g></g>
+<g class="part" data-p="4"><circle cx="90" cy="78" r="3.8" fill="#1b1b1f"/><circle cx="110" cy="78" r="3.8" fill="#1b1b1f"/><circle cx="91.2" cy="76.8" r="1.1" fill="#fff"/><circle cx="111.2" cy="76.8" r="1.1" fill="#fff"/></g>
+<g class="part" data-p="5"><path d="M100 84 l18 4 -18 4 z" fill="#ff8a1f" stroke="#d86a08" stroke-linejoin="round"/></g>
+<g class="part" data-p="7"><path d="M90 97 Q100 104 110 97" stroke="#1b1b1f" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<g class="part" data-p="8"><ellipse cx="80" cy="91" rx="6" ry="3.8" fill="#ffaab3" opacity=".8"/><ellipse cx="120" cy="91" rx="6" ry="3.8" fill="#ffaab3" opacity=".8"/></g>
+<g class="part" data-p="10"><rect x="68" y="104" width="64" height="14" rx="7" fill="url(#vstripe)" stroke="#c92633"/></g>
+<g class="part" data-p="15"><g transform="rotate(-10 118 112)"><rect x="112" y="110" width="15" height="42" rx="4" fill="url(#hstripe)" stroke="#c92633"/><path d="M114 152 v6 M118 152 v7 M122 152 v6 M125 152 v7" stroke="#e2303d" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="part" data-p="12"><path d="M74 64 C74 26 126 26 126 64 Z" fill="url(#hstripe)" stroke="#c92633"/><rect x="70" y="58" width="60" height="14" rx="7" fill="url(#rib)" stroke="#d6dbe3" stroke-width="1.5"/></g>
+<g class="part" data-p="16"><circle cx="100" cy="28" r="11" fill="url(#knit)" stroke="#d6dbe3" stroke-width="1.5"/></g>
+</svg></div>
+      
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <div class="list"><div class="box" id="lu"></div><div class="box" id="lx"></div></div>
+</div>
+
+<script>
+{
+const UNITS=[
+ {n:1,name:"Properties of Matter",review:"1.13",test:"1.14",inv:"Elements Investigation"},
+ {n:2,name:"Energy Transfer and Types",review:"2.16",test:"2.17",inv:"Thermal Energy Transfer Investigation"},
+ {n:3,name:"Electrical Circuits and Energy Transfer",review:"3.11",test:"3.12",inv:"Circuits Investigation"},
+ {n:4,name:"Wave Properties",review:"4.13",test:"4.14",inv:"Properties of Waves Investigation"}];
+// steps: test -> (retake) -> ck -> (bp) -> done
+const KEY="snowman-v2";
+let S={name:"",unit:0,step:"test",done:[],hist:[],parts:0,msg:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nm=document.getElementById("nm");nm.value=S.name;nm.oninput=()=>{S.name=nm.value;save()};
+const card=document.getElementById("card");
+
+function go(step,finishUnit,part){
+  S.hist.push({unit:S.unit,step:S.step,done:S.done.slice(),parts:S.parts});
+  S.msg=part===2?"You finished the unit and earned a big snowman piece!":part?"You earned a snowman piece!":"";
+  if(part)S.parts+=part;
+  if(finishUnit){S.done.push(S.unit);S.unit++;step=S.unit>=UNITS.length?"ex0":"test"}
+  S.step=step;save();render();card.querySelector("h2").focus({preventScroll:true});if(P.say)speak();
+}
+function back(){const h=S.hist.pop();if(!h)return;S.unit=h.unit;S.step=h.step;S.done=h.done;S.parts=h.parts||0;S.msg="";save();render()}
+function reset(){S.unit=0;S.step="pick";S.done=[];S.hist=[];S.parts=0;S.msg="";save();render()}
+
+function view(){
+  const u=UNITS[S.unit];
+  if(S.step==="pick"||(S.step==="test"&&S.unit===0&&!S.hist.length&&!S.started)) return {
+    where:"Getting started",title:"Which unit should you start on?",
+    text:"Pick the first unit you have NOT finished yet. Finished means your test and Classkick are 13/20 or higher.",
+    btns:UNITS.map((x,i)=>[`Unit ${x.n}`,"go",()=>{S.started=true;S.hist.push({unit:S.unit,step:"pick",done:S.done.slice()});S.unit=i;S.done=UNITS.slice(0,i).map((_,j)=>j);S.parts=i*3;S.step="test";save();render()}])
+  };
+  if(/^ex\d$/.test(S.step)){const k=+S.step[2];return {where:`Extra credit · ${k+1} of 4`,
+    title:k===0?"All 4 units done! Extra credit finishes your snowman.":`Next: Unit ${k+1} review`,
+    todo:`Complete the Unit ${k+1} review slide in the 2026 Extended Time / Extra Credit Classkick.`,
+    text:"Tap the button when that slide is done.",
+    btns:[[`I finished the Unit ${k+1} slide`,"go",()=>go(k<3?"ex"+(k+1):"extra",false,1)]]}}
+  if(S.step==="extra") return {where:"All done",title:"Everything is finished!",
+    text:"All four units and all four extra credit review slides are done. Great work!",btns:[]};
+  const where=`Unit ${u.n} · ${u.name}`;
+  if(S.step==="test") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} test?`,
+    btns:[["Yes","yes",()=>go("ck",false,true)],["No","no",()=>go("retake")]]};
+  if(S.step==="retake") return {where,title:"Redo the unit test / mission",
+    todo:`Review with Lesson ${u.review}, then retake the Unit ${u.n} Test (Canvas section ${u.test}).`,
+    text:"When your retake is graded, tap the button and answer the test question again.",
+    btns:[["I redid my test","go",()=>go("test")]]};
+  if(S.step==="ck") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} Classkick?`,
+    btns:[["Yes","yes",()=>go(null,true,2)],["No","no",()=>go("bp")]]};
+  if(S.step==="bp") return {where,title:"Do the BrainPOP investigation",
+    todo:`Complete the BrainPOP ${u.inv} in Classkick.`,
+    text:"Tap the button when it is done.",
+    btns:[["I finished BrainPOP","go",()=>go(null,true,2)]]};
+}
+
+function render(){
+  if(S.step==="test"&&S.unit===0&&!S.hist.length&&!S.started)S.step="pick";
+  const v=view();
+  card.innerHTML=`${S.msg?`<div class="todo" style="background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)">⛄ ${S.msg}</div>`:""}<div class="where">${v.where}</div><h2 tabindex="-1">${v.title}</h2>${v.todo?`<div class="todo">${v.todo}</div>`:""}${v.text?`<p>${v.text}</p>`:""}<div class="btns"></div>
+  <div class="foot"><span class="note">${S.parts} of 16 snowman pieces · ${S.done.length} of 4 units done</span><span class="btns">${S.hist.length?'<button class="ghost" id="bk">Go back</button>':""}<button class="ghost" id="rs">Start over</button></span></div>`;
+  const b=card.querySelector(".btns");
+  v.btns.forEach(([t,c,f])=>{const e=document.createElement("button");e.className=c;e.textContent=t;e.onclick=f;b.appendChild(e)});
+  card.querySelector("#bk")?.addEventListener("click",back);
+  card.querySelector("#rs").onclick=()=>{if(card.dataset.sure){delete card.dataset.sure;reset()}else{card.dataset.sure=1;card.querySelector("#rs").textContent="Tap again to start over"}};
+  list();
+  draw();
+}
+
+function list(){
+  const st=S.step,cur=S.unit;
+  const item=(state,txt,sub)=>`<li class="${state==="n"?"now":""}"><span class="ck ${state}" aria-hidden="true">${state==="y"?"✓":state==="n"?"→":""}</span><span>${state==="y"?'<span class="sr">Done: </span>':state==="n"?'<span class="sr">Do now: </span>':'<span class="sr">Not yet: </span>'}${txt}${sub?`<small>${sub}</small>`:""}</span></li>`;
+  let h="<h3>Unit work</h3><ul>";
+  UNITS.forEach((u,i)=>{
+    const fin=S.done.includes(i)||i<cur;
+    const here=i===cur&&st!=="pick";
+    const tY=fin||(here&&(st==="ck"||st==="bp"));
+    const tN=here&&(st==="test"||st==="retake");
+    const cN=here&&(st==="ck"||st==="bp");
+    h+=`<li class="unit-h" style="border-top:0">Unit ${u.n} · ${u.name}</li>`;
+    h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`,here&&st==="retake"?`Retake needed: review Lesson ${u.review}, retake in Canvas ${u.test}`:"");
+    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP ${u.inv} needed`:"");
+  });
+  document.getElementById("lu").innerHTML=h+"</ul>";
+  const x=document.getElementById("lx");
+  if(cur<UNITS.length){x.innerHTML=`<h3>Extra credit</h3><p class="lock">🔒 Opens when all 4 units are checked off.</p>`;return}
+  const k=st==="extra"?4:+st[2];
+  x.innerHTML="<h3>Extra credit</h3><p style='margin:0 0 6px;color:var(--soft)'>2026 Extended Time / Extra Credit Classkick</p><ul>"+UNITS.map((u,i)=>item(i<k?"y":i===k?"n":"",`Unit ${u.n} review slide`)).join("")+"</ul>";
+}
+function draw(){
+  document.querySelectorAll("#sv .part").forEach(g=>g.classList.toggle("off",+g.dataset.p>S.parts));
+}
+function oldDraw(){
+  const n=S.parts;let flakes="",s=7;
+  for(let i=0;i<40;i++){s=s*16807%2147483647;const x=s%400;s=s*16807%2147483647;const y=s%300;flakes+=`<circle cx="${x}" cy="${y}" r="${1+i%3}" fill="#fff" opacity=".7"/>`}
+  const ghost='fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 8"';
+  const snow='fill="#fbfdff"';
+  const body=[
+   n>=1?`<circle cx="200" cy="320" r="70" ${snow}/><path d="M140 340a70 70 0 0 0 120 0a70 60 0 0 1-120 0z" fill="#d7e5f4"/>`:`<circle cx="200" cy="320" r="70" ${ghost}/>`,
+   n>=2?`<circle cx="200" cy="215" r="50" ${snow}/>`:`<circle cx="200" cy="215" r="50" ${ghost}/>`,
+   n>=3?`<circle cx="200" cy="135" r="36" ${snow}/>`:`<circle cx="200" cy="135" r="36" ${ghost}/>`,
+   n>=4?`<circle cx="188" cy="128" r="4.5" fill="#1b2533"/><circle cx="212" cy="128" r="4.5" fill="#1b2533"/><path d="M200 138l26 6-26 4z" fill="#f08a24"/>`:"",
+   n>=5?`<circle cx="200" cy="200" r="5" fill="#1b2533"/><circle cx="200" cy="222" r="5" fill="#1b2533"/><circle cx="200" cy="244" r="5" fill="#1b2533"/>`:"",
+   n>=6?`<path d="M152 205L105 175M248 205L295 172" stroke="#6b4226" stroke-width="5" stroke-linecap="round"/>`:"",
+   n>=7?`<path d="M164 165q36 14 72 0l2 10q-38 14-76 0z" fill="#d6333f"/><path d="M220 170l8 30h-14l-4-26z" fill="#d6333f"/>`:"",
+   n>=8?`<rect x="172" y="70" width="56" height="40" rx="3" fill="#1b2533"/><rect x="158" y="104" width="84" height="10" rx="4" fill="#1b2533"/><rect x="172" y="96" width="56" height="8" fill="#d6333f"/>`:`<rect x="172" y="70" width="56" height="40" ${ghost}/>`];
+  document.getElementById("sv").innerHTML=`<path d="M0 330Q100 300 200 330T400 320V400H0z" fill="#dce9f7"/><path d="M0 360Q120 340 240 365T400 355V400H0z" fill="#fff"/>${flakes}${body.join("")}`;
+}
+
+const P=(()=>{try{return JSON.parse(localStorage.getItem("snowman-a11y")||"{}")}catch(e){return{}}})();
+const root=document.documentElement;
+document.querySelectorAll(".a11y [data-c]").forEach(b=>{const c=b.dataset.c;const on=()=>{root.classList.toggle(c,!!P[c]);b.setAttribute("aria-pressed",!!P[c])};on();b.onclick=()=>{P[c]=!P[c];on();try{localStorage.setItem("snowman-a11y",JSON.stringify(P))}catch(e){}}});
+const sayB=document.getElementById("say");
+function speak(){try{const t=[...card.querySelectorAll(".where,h2,.todo,p")].map(e=>e.textContent).join(". ")+". Your choices: "+[...card.querySelectorAll(".btns:first-of-type button")].map(b=>b.textContent).join(", or ");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+if(!("speechSynthesis" in window))sayB.hidden=true;
+sayB.onclick=()=>{P.say=!P.say;sayB.setAttribute("aria-pressed",!!P.say);sayB.textContent=P.say?"🔊 Read aloud: on":"🔊 Read aloud";if(P.say)speak();else{try{speechSynthesis.cancel()}catch(e){}}};
+render();
+}
+</script>
+
+</body>
+</html>
