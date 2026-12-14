@@ -72,6 +72,8 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid var(
 .a11y button{font-size:15px;min-height:44px;padding:6px 16px;background:var(--card);color:var(--ink);border:3px solid var(--frost);box-shadow:0 3px 0 var(--frost2)}
 .plink{display:inline-flex;align-items:center;font-weight:900;font-size:15px;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--card);color:var(--ink);border:3px solid var(--frost);box-shadow:0 3px 0 var(--frost2);text-decoration:none}
 html.big .plink{font-size:21px}
+.lnks{display:flex;flex-wrap:wrap;gap:10px}
+.box a{color:var(--blue);font-weight:800}
 .a11y button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0d1b2e)}
 html.big{font-size:125%}html.big body{font-size:21px}html.big .card h2{font-size:clamp(28px,4vw,38px)}html.big button{font-size:21px}
 html.easy body{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;letter-spacing:.02em;word-spacing:.08em}
@@ -97,6 +99,7 @@ html.hc .todo{background:#fff6c2!important;color:#000}
     <button data-c="big" aria-pressed="false">A+ Bigger text</button>
     <button data-c="easy" aria-pressed="false">Easy-read font</button>
     <button data-c="hc" aria-pressed="false">High contrast</button>
+    <a class="plink" href="https://padlet.com/lena_welch/7th-grade-science-with-ms-welch-2026-2027-cyn7w86rkr4j04od/wish/E851Q0v70Mm0WVAb" target="_blank" rel="noopener">🔑 BrainPOP login</a>
     <a class="plink" href="checklist.pdf" target="_blank" rel="noopener">🖨️ Printable checklist</a>
   </div>
   <header>
@@ -135,11 +138,12 @@ html.hc .todo{background:#fff6c2!important;color:#000}
 
 <script>
 {
+const LOGIN="https://padlet.com/lena_welch/7th-grade-science-with-ms-welch-2026-2027-cyn7w86rkr4j04od/wish/E851Q0v70Mm0WVAb";
 const UNITS=[
- {n:1,name:"Properties of Matter",review:"1.13",test:"1.14",inv:"Elements Investigation"},
- {n:2,name:"Energy Transfer and Types",review:"2.16",test:"2.17",inv:"Thermal Energy Transfer Investigation"},
- {n:3,name:"Electrical Circuits and Energy Transfer",review:"3.11",test:"3.12",inv:"Circuits Investigation"},
- {n:4,name:"Wave Properties",review:"4.13",test:"4.14",inv:"Properties of Waves Investigation"}];
+ {n:1,name:"Properties of Matter",review:"1.13",test:"1.14",inv:"Elements Investigation",bp:"https://www.brainpop.com/dashboard/assignments/2cbda16aa17324c02d1c8295d94c9eb9/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:2,name:"Energy Transfer and Types",review:"2.16",test:"2.17",inv:"Thermal Energy Transfer Investigation",bp:"https://www.brainpop.com/dashboard/assignments/b8f71f1056a940e5a8fb0688477cf467/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:3,name:"Electrical Circuits and Energy Transfer",review:"3.11",test:"3.12",inv:"Circuits Investigation",bp:"https://www.brainpop.com/dashboard/assignments/f835664c33f069c5bdbd1a30cadd2f0e/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:4,name:"Wave Properties",review:"4.13",test:"4.14",inv:"Properties of Waves Investigation",bp:"https://www.brainpop.com/dashboard/assignments/40d2e6183d9934e00661726cb34e2b99/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"}];
 // steps: test -> (retake) -> ck -> (bp) -> done
 const KEY="snowman-v2";
 let S={name:"",unit:0,step:"test",done:[],hist:[],parts:0,msg:""};
@@ -182,7 +186,8 @@ function view(){
   if(S.step==="ck") return {where,title:`Did you get 13/20 or higher on your Unit ${u.n} Classkick?`,
     btns:[["Yes","yes",()=>go(null,true,2)],["No","no",()=>go("bp")]]};
   if(S.step==="bp") return {where,title:"Do the BrainPOP investigation",
-    todo:`Complete the BrainPOP ${u.inv} in Classkick.`,
+    todo:`Complete the BrainPOP ${u.inv}.`,
+    links:[[u.bp,`Open the ${u.inv}`],[LOGIN,"BrainPOP login help"]],
     text:"Tap the button when it is done.",
     btns:[["I finished BrainPOP","go",()=>go(null,true,2)]]};
 }
@@ -190,7 +195,7 @@ function view(){
 function render(){
   if(S.step==="test"&&S.unit===0&&!S.hist.length&&!S.started)S.step="pick";
   const v=view();
-  card.innerHTML=`${S.msg?`<div class="todo" style="background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)">⛄ ${S.msg}</div>`:""}<div class="where">${v.where}</div><h2 tabindex="-1">${v.title}</h2>${v.todo?`<div class="todo">${v.todo}</div>`:""}${v.text?`<p>${v.text}</p>`:""}<div class="btns"></div>
+  card.innerHTML=`${S.msg?`<div class="todo" style="background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)">⛄ ${S.msg}</div>`:""}<div class="where">${v.where}</div><h2 tabindex="-1">${v.title}</h2>${v.todo?`<div class="todo">${v.todo}</div>`:""}${v.links?`<div class="lnks">${v.links.map(([h,t])=>`<a class="plink" href="${h}" target="_blank" rel="noopener">${t} ↗</a>`).join("")}</div>`:""}${v.text?`<p>${v.text}</p>`:""}<div class="btns"></div>
   <div class="foot"><span class="note">${S.parts<12?S.parts+" of 12 snowman pieces":S.parts-12+" of 4 surprises"} · ${S.done.length} of 4 units done</span><span class="btns">${S.hist.length?'<button class="ghost" id="bk">Go back</button>':""}<button class="ghost" id="rs">Start over</button></span></div>`;
   const b=card.querySelector(".btns");
   v.btns.forEach(([t,c,f])=>{const e=document.createElement("button");e.className=c;e.textContent=t;e.onclick=f;b.appendChild(e)});
@@ -212,7 +217,7 @@ function list(){
     const cN=here&&(st==="ck"||st==="bp");
     h+=`<li class="unit-h" style="border-top:0">Unit ${u.n} · ${u.name}</li>`;
     h+=item(tY?"y":tN?"n":"",`Unit test 13/20 or higher`,here&&st==="retake"?`Retake needed: review Lesson ${u.review}, retake in Canvas ${u.test}`:"");
-    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP ${u.inv} needed`:"");
+    h+=item(fin?"y":cN?"n":"",`Classkick 13/20 or higher`,here&&st==="bp"?`BrainPOP needed: <a href="${u.bp}" target="_blank" rel="noopener">${u.inv}</a>`:`If needed: <a href="${u.bp}" target="_blank" rel="noopener">BrainPOP ${u.inv}</a>`);
   });
   document.getElementById("lu").innerHTML=h+"</ul>";
   const x=document.getElementById("lx");
