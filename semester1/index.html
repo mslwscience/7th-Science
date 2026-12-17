@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Semester 1 check-off list</title>
+<meta name="claude:search" content="A check-off list for 7th grade science students covering their Semester 1 units. Students type each unit test and Classkick score out of 20 from their gradebook, or tick Excused, and the page works out what is still owed. Every to-do appears beside the unit it came from with a box to tick, and the finished list can be downloaded to print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;700;800;900&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain and encouraging, for 7th graders
+   IDEA type your score, the page works out what you owe, beside its own unit
+   COLOUR the winter screen-print packet: cream paper, deep green, burnt orange, navy */
+:root{--paper:#f6ecd5;--card:#fbf4e3;--green:#1d4a2b;--orange:#c9501f;--navy:#24406a;
+ --ink:#1f2a3a;--soft:#5d6f8c;--white:#fff;--shadow:rgba(29,74,43,.25)}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:17px/1.5 Nunito,"Segoe UI",Verdana,sans-serif;
+ background-image:radial-gradient(rgba(29,74,43,.055) 1px,transparent 1px);background-size:7px 7px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+
+.rem{border:4px solid var(--navy);background:var(--navy);color:var(--paper);padding:14px 20px;margin-bottom:18px}
+.rem .due{font-family:Alfa,Georgia,serif;font-size:clamp(20px,3.3vw,28px);line-height:1.15;color:#ffc98a;letter-spacing:.5px}
+.rem ul{margin:10px 0 0;padding-left:22px;font-weight:700;font-size:16px;line-height:1.45}
+.rem li{margin:4px 0}.rem b{color:#ffc98a}
+
+h1{font-family:Alfa,Georgia,serif;color:var(--green);font-size:clamp(28px,5vw,46px);line-height:1.02;margin:0;letter-spacing:.5px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub{display:inline-block;background:var(--green);color:var(--paper);font-family:Alfa,Georgia,serif;
+ font-size:clamp(14px,2.2vw,19px);padding:6px 13px;margin:9px 0 16px;letter-spacing:1px}
+
+.tools{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px;align-items:center}
+.tools button,.plink{font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:7px 16px;
+ border:3px solid var(--green);background:var(--card);color:var(--green);cursor:pointer;
+ box-shadow:3px 3px 0 var(--shadow);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.tools button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.tools button:active,.plink:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.tools .save{border-color:var(--navy);color:var(--navy)}
+.tools .wipe{border-color:var(--soft);color:var(--soft);box-shadow:none}
+.said{font-weight:800;color:var(--green);font-size:15px}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+.unit{border:4px solid var(--green);background:var(--card)}
+.uh{background:var(--green);color:var(--paper);padding:10px 18px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.uh b{font-family:Alfa,Georgia,serif;font-size:22px;letter-spacing:.5px;font-weight:400}
+.uh span{font-weight:800;font-size:16px;color:#ffd9b0}
+.rows{padding:4px 18px 16px}
+
+.g{padding:14px 0;border-top:2px dashed rgba(29,74,43,.3)}
+.g:first-child{border-top:0}
+.g .lab{font-weight:800;font-size:18px;line-height:1.3}
+.g .lab small{display:block;font-weight:700;color:var(--soft);font-size:14px;margin-top:2px}
+.score{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:9px}
+.score input[type=number]{font:inherit;font-weight:900;font-size:20px;width:92px;padding:9px 10px;
+ border:3px solid var(--green);background:var(--white);color:var(--ink);text-align:center}
+.score input:disabled{background:#eee5cf;color:var(--soft);border-color:var(--soft)}
+.score .of{font-weight:800;font-size:18px;color:var(--soft)}
+.pill{font-weight:900;font-size:15px;padding:7px 13px;border:3px solid;letter-spacing:.3px}
+.pill.ok{color:var(--green);border-color:var(--green);background:rgba(29,74,43,.1)}
+.pill.no{color:var(--orange);border-color:var(--orange);background:rgba(201,80,31,.1)}
+.pill.wait{color:var(--soft);border-color:var(--soft);background:none}
+.exc{display:flex;gap:9px;align-items:flex-start;margin-top:9px;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer}
+.exc input{width:20px;height:20px;flex:none;accent-color:var(--green);margin:1px 0 0}
+
+.ask{margin:11px -4px 0;padding:10px 14px;background:rgba(201,80,31,.07);border-left:6px solid var(--orange)}
+.ask label{display:flex;gap:11px;align-items:flex-start;font-weight:800;font-size:17px;line-height:1.3;cursor:pointer}
+.ask input{width:26px;height:26px;flex:none;accent-color:var(--orange);margin:0}
+.ask .added{margin-top:0}
+.added{margin-top:9px;font-family:Alfa,Georgia,serif;font-weight:400;font-size:14px;
+ letter-spacing:.7px;color:var(--orange);text-transform:uppercase}
+.added.done{color:var(--green)}
+.ok2{margin:11px -4px 0;padding:10px 14px;background:rgba(29,74,43,.09);border-left:6px solid var(--green);
+ font-weight:800;font-size:16px;color:var(--green)}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.side .hd{font-family:Alfa,Georgia,serif;font-weight:400;font-size:17px;letter-spacing:.7px;
+ color:var(--orange);text-transform:uppercase}
+.item{border:4px solid var(--orange);background:var(--card);padding:13px 16px;display:flex;gap:13px;align-items:flex-start}
+.item input{width:28px;height:28px;flex:none;accent-color:var(--orange);margin:2px 0 0;cursor:pointer}
+.item b{display:block;font-size:17px;line-height:1.3}
+.item small{display:block;color:var(--soft);font-weight:700;font-size:15px;margin-top:3px}
+.item.off{border-color:var(--green);background:rgba(29,74,43,.07)}
+.item.off b,.item.off small{text-decoration:line-through;color:var(--soft)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;margin-top:7px;padding:5px 13px;
+ border:3px solid var(--orange);background:var(--white);color:var(--orange);font-weight:900;font-size:15px;text-decoration:none}
+.hint{border:3px dashed rgba(29,74,43,.35);padding:13px 16px;font-weight:700;color:var(--soft);font-size:16px;line-height:1.35}
+.prev{border:4px solid var(--green);background:var(--card);padding:14px 17px}
+.prev .h2{font-family:Alfa,Georgia,serif;font-weight:400;font-size:19px;letter-spacing:.6px;
+ color:var(--green);text-transform:uppercase;line-height:1.15}
+.prev .n2{font-weight:700;font-size:15px;color:var(--soft);margin:5px 0 8px;line-height:1.35}
+.prev label{display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px;
+ padding:10px 0;border-top:2px dashed rgba(29,74,43,.3);cursor:pointer}
+.prev label.first{border-top:0}
+.prev input{width:26px;height:26px;flex:none;accent-color:var(--green);margin:0;cursor:pointer}
+.prev label.on span{text-decoration:line-through;color:var(--soft)}
+.donelist{border:3px dashed rgba(29,74,43,.35);padding:13px 17px}
+.donelist ul{margin:7px 0 0;padding-left:21px}
+.donelist li{font-weight:700;color:var(--soft);text-decoration:line-through;margin:6px 0;line-height:1.3}
+.donelist .none{font-weight:700;color:var(--soft);font-size:15px;margin:6px 0 0}
+.clear{border:4px solid var(--green);background:rgba(29,74,43,.09);padding:13px 16px;font-weight:800;color:var(--green);font-size:16px}
+
+.end{margin-top:22px;border:4px solid var(--navy);background:var(--card);padding:16px 20px}
+.end .t{font-family:Alfa,Georgia,serif;font-weight:400;font-size:21px;color:var(--navy);letter-spacing:.5px;display:block;margin-bottom:5px}
+.end p{margin:0;font-weight:700;font-size:17px;line-height:1.4}
+.end .prbtn{font:inherit;font-weight:900;font-size:17px;min-height:52px;margin-top:13px;padding:9px 20px;
+ border:3px solid var(--navy);background:var(--navy);color:var(--paper);cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.end .prbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.win{margin-top:22px;border:6px solid var(--green);background:rgba(29,74,43,.09);padding:22px 24px}
+.win .t{font-family:Alfa,Georgia,serif;font-weight:400;font-size:clamp(22px,3.6vw,30px);color:var(--green);
+ letter-spacing:.5px;display:block;margin-bottom:8px;line-height:1.15}
+.win p{margin:0;font-weight:800;font-size:18px;line-height:1.45}
+
+html.big{font-size:124%}
+html.easy body{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;letter-spacing:.02em;word-spacing:.07em}
+html.easy h1,html.easy .uh b,html.easy .sub,html.easy .rem .due,html.easy .end .t,html.easy .win .t,html.easy .side .hd,html.easy .added{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;font-weight:800}
+html.hc{--paper:#fff;--card:#fff;--ink:#000;--soft:#000;--green:#000;--orange:#9a2d00;--navy:#000;--shadow:rgba(0,0,0,.5)}
+html.hc body{background-image:none}
+@media print{.tools,.end .prbtn{display:none!important}body{background:#fff}.unit,.item,.rem{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="rem">
+    <div class="due">EVERYTHING IS DUE JANUARY 8 AT 5:00 PM</div>
+    <ul>
+      <li>Open your <b>gradebook</b> and type in each score. The page works out what you still owe.</li>
+      <li><b>Excused</b>, or not listed in your assignments, counts as done.</li>
+      <li>BrainPOP is <b>not required</b> if your Classkick is <b>13/20 or better</b>.</li>
+      <li>All unit tests are open again and you have an <b>extra attempt</b>.</li>
+      <li>This week&rsquo;s <b>Semester 2 Topic Preview</b> (worth extra credit) is due January 8 too.</li>
+    </ul>
+  </div>
+
+  <h1>My Semester 1<br>check-off list</h1>
+  <div class="sub">SEMESTER 1 &middot; FINISH BY JANUARY 8</div>
+
+  <div class="tools" role="toolbar" aria-label="Page options">
+    <button class="save" id="sv">&#128190; Save my answers</button>
+    <button class="wipe" id="rs">Start over</button>
+    <button data-c="big" aria-pressed="false">A+ Bigger text</button>
+    <button data-c="easy" aria-pressed="false">Easy-read font</button>
+    <button data-c="hc" aria-pressed="false">High contrast</button>
+    <a class="plink" id="lg" href="#" target="_blank" rel="noopener">&#128273; BrainPOP login help</a>
+    <a class="plink" href="semester1-checklist.pdf" target="_blank" rel="noopener">&#128424; Printable checklist</a>
+    <span class="said" id="said"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div id="end"></div>
+</div>
+
+<script>
+{
+const LOGIN="https://padlet.com/lena_welch/7th-grade-science-with-ms-welch-2026-2027-cyn7w86rkr4j04od/wish/E851Q0v70Mm0WVAb";
+document.getElementById("lg").href=LOGIN;
+const PACKET="Semester 2 Topic Preview";
+const UNITS=[
+ {n:1,name:"Properties of Matter",review:"1.13",test:"1.14",inv:"Elements Investigation",
+  bp:"https://www.brainpop.com/dashboard/assignments/2cbda16aa17324c02d1c8295d94c9eb9/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:2,name:"Energy Transfer and Types",review:"2.16",test:"2.17",inv:"Thermal Energy Transfer Investigation",
+  bp:"https://www.brainpop.com/dashboard/assignments/b8f71f1056a940e5a8fb0688477cf467/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:3,name:"Electrical Circuits and Energy Transfer",review:"3.11",test:"3.12",inv:"Circuits Investigation",
+  bp:"https://www.brainpop.com/dashboard/assignments/f835664c33f069c5bdbd1a30cadd2f0e/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"},
+ {n:4,name:"Wave Properties",review:"4.13",test:"4.14",inv:"Properties of Waves Investigation",
+  bp:"https://www.brainpop.com/dashboard/assignments/40d2e6183d9934e00661726cb34e2b99/periods/f8f6a0a90dd22fde892801ecde13cacd?product=sc"}];
+const PASS=13,OUTOF=20,KEY="welch-checklist-v2";
+const DAYS=["Monday","Tuesday","Wednesday","Thursday"];
+
+let S={s:{},x:{},a:{},b:{},d:{},p:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){S=Object.assign(S,o);
+  if(!S.p)S.p={};
+  for(const k in (S.a||{}))if(S.a[k])S.d["r"+k]=true;
+  for(const k in (S.b||{}))if(S.b[k])S.d["b"+k]=true;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(v);return (v!==""&&v!=null&&isFinite(n))?n:null};
+
+function state(k){                       // k is "t1", "c3" ...
+  if(S.x[k])return{answered:true,done:true,excused:true,v:null};
+  const v=num(S.s[k]);
+  if(v===null)return{answered:false,done:false,v:null};
+  if(v<0||v>OUTOF)return{answered:false,done:false,v,bad:true};
+  return{answered:true,done:v>=PASS,v};
+}
+
+function grade(k,label,note){
+  const st=state(k);
+  const pill=st.excused?'<span class="pill ok">Counts as done</span>'
+    :st.bad?'<span class="pill no">Enter 0&ndash;'+OUTOF+'</span>'
+    :!st.answered?'<span class="pill wait">Type your score</span>'
+    :st.done?'<span class="pill ok">'+PASS+'/'+OUTOF+' or better &#10003;</span>'
+    :'<span class="pill no">Under '+PASS+'/'+OUTOF+'</span>';
+  return `<div class="g"><div class="lab">${label}${note?`<small>${note}</small>`:""}</div>
+    <div class="score">
+      <label class="sr-only" for="in-${k}">Score for ${esc(label.replace(/<[^>]+>/g,""))}</label>
+      <input id="in-${k}" type="number" inputmode="numeric" min="0" max="${OUTOF}" step="1"
+        data-s="${k}" value="${esc(S.s[k]==null?"":S.s[k])}" ${S.x[k]?"disabled":""} placeholder="--">
+      <span class="of">/ ${OUTOF}</span>${pill}
+    </div>
+    <label class="exc"><input type="checkbox" data-x="${k}" ${S.x[k]?"checked":""}>
+      <span>I was <b>excused</b>, or this isn&rsquo;t listed in my assignments &mdash; counts as done.</span></label></div>`;
+}
+
+function build(){
+  const out=[];
+  UNITS.forEach(u=>{
+    const n=u.n,t=state("t"+n),c=state("c"+n),items=[];
+    let L=`<div class="unit"><div class="uh"><b>Unit ${n}</b><span>${esc(u.name)}</span></div><div class="rows">`;
+
+    L+=grade("t"+n,`My Unit ${n} <b>test</b> score`,"Look it up in your gradebook.");
+    if(t.answered&&!t.done){
+      const id="r"+n,off=!!S.d[id];
+      items.push({id,t:`Retake the Unit ${n} test`,
+        s:`Review Lesson ${u.review} first, then retake it in Canvas section ${u.test}.`});
+      L+=`<div class="ask"><div class="added${off?" done":""}">${off?"&#10003; Ticked off your to-do list":"&#8594; Retake added to your to-do list"}</div></div>`;
+    }
+    L+=grade("c"+n,`My Unit ${n} <b>Classkick</b> score`,"Look it up in your gradebook.");
+    if(c.answered&&!c.done){
+      const id="b"+n,off=!!S.d[id];
+      items.push({id,t:`Finish the BrainPOP ${u.inv}`,
+        s:"This is what replaces your Classkick score.",l:u.bp});
+      L+=`<div class="ask"><div class="added${off?" done":""}">${off?"&#10003; Ticked off your to-do list":"&#8594; BrainPOP added to your to-do list"}</div></div>`;
+    }
+    L+="</div></div>";
+    out.push({u,L,items,answered:t.answered&&c.answered});
+  });
+  return out;
+}
+
+function donePanel(allItems){
+  const boxes=DAYS.map((d,i)=>`<label class="${i?"":"first"}${S.p[d]?" on":""}">
+    <input type="checkbox" data-p="${d}" ${S.p[d]?"checked":""}><span>${d}</span></label>`).join("");
+  const list=allItems.length
+    ? "<ul>"+allItems.map(i=>`<li>${esc(i.t)}</li>`).join("")+"</ul>"
+    : `<p class="none">Nothing was ever on your list &mdash; you stayed caught up the whole time.</p>`;
+  return `<div class="prev"><div class="h2">${esc(PACKET)}</div>
+    <p class="n2">Open it in Classkick and tick off each day as you finish it.</p>${boxes}</div>
+    <div class="donelist"><div class="hd">Everything you finished</div>${list}</div>`;
+}
+
+function render(){
+  const U=build();
+  const allAnswered=U.every(x=>x.answered);
+  const allItems=[];U.forEach(x=>x.items.forEach(i=>allItems.push(i)));
+  const open=allItems.filter(i=>!S.d[i.id]);
+  const allClear=allAnswered&&!open.length;
+  const daysLeft=DAYS.filter(d=>!S.p[d]);
+  let num0=0,h="";
+  U.forEach((x,idx)=>{
+    h+=x.L;
+    let R='<div class="side">';
+    if(allClear){R+=idx===0?donePanel(allItems):"";}
+    else if(x.items.length){
+      R+=`<div class="hd">To-do from Unit ${x.u.n}</div>`;
+      R+=x.items.map(i=>{const off=!!S.d[i.id];if(!off)num0++;
+        return `<div class="item${off?" off":""}">
+          <input type="checkbox" data-d="${i.id}" ${off?"checked":""} aria-label="Mark done: ${esc(i.t)}">
+          <span><b>${esc(i.t)}</b><small>${esc(i.s)}</small>
+          ${i.l&&!off?`<a class="lnk" href="${i.l}" target="_blank" rel="noopener">Open BrainPOP &#8599;</a>`:""}</span></div>`}).join("");
+    }else if(x.answered){R+=`<div class="clear">&#10003; Unit ${x.u.n}: nothing to do.</div>`}
+    else{R+=`<div class="hint">Type your Unit ${x.u.n} scores. Anything you still owe shows up here.</div>`}
+    R+="</div>";
+    h+=R;
+  });
+  document.getElementById("grid").innerHTML=h;
+  wire();
+
+  const e=document.getElementById("end");
+  if(allClear&&!daysLeft.length){
+    e.className="win";
+    e.innerHTML=`<span class="t">Everything is done &mdash; units and all four preview days!</span>
+      <p>Your tests and Classkicks are squared away and you have finished every day of the
+      <b>${PACKET}</b>. Nothing else is owed before January 8. Nice work.</p>`;
+  }else if(allClear){
+    e.className="win";
+    e.innerHTML=`<span class="t">You are all caught up &mdash; nothing left on your to-do list!</span>
+      <p>The only thing you need to do now is complete the <b>${PACKET}</b> packet in Classkick &mdash;
+      ${daysLeft.length} day${daysLeft.length>1?"s":""} to go (${daysLeft.join(", ")}).
+      Due <b>January 8 at 5:00 PM</b>.</p>`;
+  }else if(allAnswered){
+    e.className="end";
+    e.innerHTML=`<span class="t">All 4 units answered &mdash; ${open.length} thing${open.length>1?"s":""} left to do</span>
+      <p>You can print out what you still need to do, then tick each one off as you finish it.
+      Everything is due <b>January 8 at 5:00 PM</b>, along with the ${esc(PACKET)} packet.</p>
+      <button class="prbtn" id="pr">&#128424; Print my to-do list</button>`;
+    const pb=document.getElementById("pr");if(pb)pb.onclick=()=>printList(open);
+  }else{
+    e.className="end";
+    e.innerHTML=`<span class="t">Keep going</span>
+      <p>Type the scores for all 4 units. Once every unit is answered you can print out what you still need to do.</p>`;
+  }
+  flash("");
+}
+
+function wire(){
+  document.querySelectorAll("[data-s]").forEach(el=>{
+    el.oninput=()=>{S.s[el.dataset.s]=el.value;save();
+      const k=el.dataset.s,p=el.parentElement.querySelector(".pill"),st=state(k);
+      p.className="pill "+(st.bad?"no":!st.answered?"wait":st.done?"ok":"no");
+      p.innerHTML=st.bad?"Enter 0&ndash;"+OUTOF:!st.answered?"Type your score":st.done?PASS+"/"+OUTOF+" or better &#10003;":"Under "+PASS+"/"+OUTOF;};
+    el.onchange=()=>{save();const k=el.dataset.s,a=document.activeElement===el;render();
+      if(a){const f=document.querySelector(`[data-s="${k}"]`);if(f)f.focus()}};
+  });
+  document.querySelectorAll("[data-x]").forEach(el=>el.onchange=()=>{S.x[el.dataset.x]=el.checked;save();render()});
+  document.querySelectorAll("[data-p]").forEach(el=>el.onchange=()=>{S.p[el.dataset.p]=el.checked;save();render()});
+  document.querySelectorAll("[data-d]").forEach(el=>el.onchange=()=>{S.d[el.dataset.d]=el.checked;save();render()});
+}
+
+function flash(t){document.getElementById("said").textContent=t}
+
+let DL=null;
+if(self.claude&&self.claude.use)self.claude.use("downloads").then(d=>{DL=d}).catch(()=>{});
+function printList(open){
+  const when=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric"});
+  const rows=open.map(i=>`<li><span class="bx"></span><b>${esc(i.t)}</b><br><span class="s">${esc(i.s)}</span></li>`).join("");
+  const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>My Semester 1 science to-do list</title><style>
+body{font:15px/1.5 Verdana,sans-serif;color:#1f2a3a;margin:34px;max-width:720px}
+h1{font-size:25px;margin:0 0 4px;color:#1d4a2b}
+.d{color:#5d6f8c;font-size:13px;margin-bottom:16px}
+.due{border:3px solid #24406a;padding:10px 14px;font-weight:bold;margin-bottom:18px}
+ul{list-style:none;padding:0;margin:0}
+li{border:2px solid #c9501f;padding:11px 14px;margin-bottom:10px;position:relative;padding-left:48px}
+.bx{position:absolute;left:13px;top:12px;width:22px;height:22px;border:2px solid #1f2a3a;display:block}
+.s{color:#5d6f8c;font-size:13px}
+.p{margin-top:18px;border-top:2px solid #1d4a2b;padding-top:11px;font-weight:bold}
+@media print{body{margin:14mm}}
+</style></head><body>
+<h1>My Semester 1 to-do list</h1><div class="d">Printed ${esc(when)} &middot; Science</div>
+<div class="due">Everything below is due January 8 at 5:00 PM.</div>
+<ul>${rows}</ul>
+<div class="p">Also due: complete the ${esc(PACKET)} packet in Classkick.</div>
+<p class="s">Open this file and press Ctrl&#8209;P (or Cmd&#8209;P) to print it.</p>
+</body></html>`;
+  if(DL){DL.save({filename:"my-semester-1-to-do-list.html",data:doc})
+    .then(()=>flash("Downloaded \u2014 open it and press Ctrl-P to print"))
+    .catch(()=>flash("Download was cancelled"));}
+  else{const w=document.createElement("textarea");w.value=doc;
+    flash("Printing is not available here \u2014 open this page in its own tab, then press Ctrl-P");}
+}
+
+document.getElementById("sv").onclick=()=>{
+  flash(save()?"Saved \u2713 "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})
+    :"Could not save in this browser");};
+const rs=document.getElementById("rs");
+rs.onclick=()=>{if(rs.dataset.sure){S={s:{},x:{},a:{},b:{},d:{},p:{}};save();delete rs.dataset.sure;
+    rs.textContent="Start over";render()}
+  else{rs.dataset.sure=1;rs.textContent="Tap again to clear everything"}};
+
+const P=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"-opt")||"{}")}catch(e){return{}}})();
+const root=document.documentElement;
+document.querySelectorAll(".tools [data-c]").forEach(b=>{const c=b.dataset.c;
+  const on=()=>{root.classList.toggle(c,!!P[c]);b.setAttribute("aria-pressed",!!P[c])};on();
+  b.onclick=()=>{P[c]=!P[c];on();try{localStorage.setItem(KEY+"-opt",JSON.stringify(P))}catch(e){}}});
+
+const hot=self.claude&&self.claude.hot;
+if(hot){hot.snapshot(()=>S);hot.ready(d=>{if(d&&d.s)S=Object.assign(S,d);render()})}
+render();
+}
+</script>
+</body>
+</html>
